@@ -28,12 +28,12 @@ forgotten the details.
   who prefer it.
 - **Multiple sources without duplicates.** Recognise when an SMS, an email
   and a statement line describe the same transaction.
-- **A plan to spend against.** Set a budget for each category of spending,
-  and see what has been spent against it as payments arrive.
+- **A plan to spend against.** Set a budget for each category of spending
+  and each account, and see what has been spent against it as payments arrive.
 - **Splitting built in.** Split any transaction with friends, track balances
   and settle up, including partial settlements.
-- **Private by default.** The first release is local-only, and nothing leaves
-  the device.
+- **Private by default.** The first release is local-only: your data stays
+  on the phone, and moves only to a new phone set up from it.
 
 The first target is Android, with banks, cards and UPI in India.
 
@@ -41,7 +41,8 @@ The first target is Android, with banks, cards and UPI in India.
 
 The first release is local-only.
 
-- Raw messages, transactions and account details never leave the device.
+- Raw messages, transactions and account details stay on the phone, and
+  move only to a new phone set up from it.
 - Splits use local names for friends, and nothing is synced.
 
 The design leaves room for a later cloud release, which is not scheduled. It
@@ -52,6 +53,8 @@ own devices, a website and splits shared with friends.
 
 - [Product brief](docs/product/brief.md): the problem Memento solves, for
   whom, its goals, and the rules it works within.
+- [Product requirements](docs/product/requirements.md): what Memento does
+  and the qualities it must have.
 - [Research](docs/research/): the sources behind the brief, each with the
   date it was read.
 - [Architecture decisions](docs/adr/): each choice that shapes the app, with

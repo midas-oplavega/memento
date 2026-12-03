@@ -112,21 +112,22 @@ paid, and declares that it collects SMS.
   notification asks what the payment was for, with one tap to add a note, a
   category or a split. Email alerts are fetched from time to time rather
   than pushed, so their prompt comes later. A daily notification lists the
-  payments still without a note or category, and a user who wants only that
-  can switch the instant one off.
+  spending, income and refunds still without a category, and a user who
+  wants only that can switch the instant one off.
 - **Each payment once.** When an SMS, an email and a statement line report
   the same payment, it is recorded once.
 - **A true picture.** Transfers between the user's own accounts, credit card
   bill payments, refunds and friends paying back are not counted as
   spending or income, and failed or declined payments are not recorded.
-- **A plan to spend against.** The user sets a budget for each category of
-  spending for the month, sees what has been spent against it as payments
-  arrive, and is warned as a budget runs out.
+- **A plan to spend against.** The user sets a budget for the month for
+  each category of spending and each account, sees what has been spent
+  against it as payments arrive, and is warned as a budget runs out.
 - **Splitting built in.** Any payment can be split with friends, kept in the
   app as names only the user sees. Balances are tracked, and settling up
   can be for any amount.
 - **Private.** In the local-only build, everything stays on the phone: raw
-  messages, payments, accounts, budgets and splits.
+  messages, payments, accounts, budgets and splits. It leaves the phone
+  only for a new phone set up from it, or in a file the user exports.
 - **Later, splits shared with friends.** An optional cloud build lets
   friends who also use Memento see the splits they are in, and settle up
   with each other. It is the only build with a server.
@@ -152,8 +153,9 @@ After a month of the owner's own use:
 - at least 90% of the month's payments are recorded without typing, checked
   by hand against that month's bank and card statements;
 - every shared expense is split within a day of the payment;
-- every payment has a category within a day of being recorded, and the owner
-  has set the next month's budgets in Memento before it starts.
+- every spending, income and refund has a category within a day of being
+  recorded, and the owner has set the next month's budgets in Memento before
+  it starts.
 
 ## Cost and business model
 
@@ -206,8 +208,8 @@ links. Nothing here says that Memento complies with a rule.
 - whether a Gmail route with no server also needs Google's yearly security
   assessment, on which Google's pages disagree;
 - whether writing an app that runs only on the user's phone makes the
-  developer a "Data Fiduciary", and how the act applies to the cloud
-  build's server;
+  developer a "Data Fiduciary", whether receiving the diagnostic reports
+  users send does, and how the act applies to the cloud build's server;
 - whether every UPI payment is an "electronic banking transaction" under
   RBI's rules;
 - the alert rules for banks other than commercial banks, which were not
@@ -252,6 +254,7 @@ through the App Store. Apple's and Google's current terms were not read.
 | Payments, accounts, notes, categories and budgets | The user's own record and plan | The phone |
 | Friends' names, splits and settlements | Splitting and settling up | The phone |
 | Mail address and app password | Fetching email alerts | The phone, encrypted, out of backups |
+| Diagnostic report: versions and Memento's log, with no alert text, amounts, account numbers, names or notes | Tracing a fault the user reports | The phone; the developer, when the user sends it, with the sender's address |
 
 The cloud build's server holds the shared split and settlement records and
 the sign-in of the people in them, each visible to the people in that

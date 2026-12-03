@@ -55,6 +55,8 @@ own devices, a website and splits shared with friends.
   whom, its goals, and the rules it works within.
 - [Product requirements](docs/product/requirements.md): what Memento does
   and the qualities it must have.
+- [UX design](docs/product/ux.md): how users meet Memento, its places,
+  and the conventions every screen follows.
 - [Research](docs/research/): the sources behind the brief, each with the
   date it was read.
 - [Architecture decisions](docs/adr/): each choice that shapes the app, with

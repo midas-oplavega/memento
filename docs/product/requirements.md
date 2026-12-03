@@ -13,8 +13,8 @@ a requirement names its ID.
   or out of one of their accounts.
 - **Balance:** what a friend owes the user, or the user owes a friend.
 - **Bank:** a bank or card issuer that sends the user alerts or statements.
-- **Budget:** the amount the user plans to spend in one category, or from
-  one account, in one month.
+- **Budget:** the amount the user plans to spend in one category, or to pay
+  out of one account, in one month.
 - **Build:** the local-only build, which has no server, or the cloud build,
   which adds splits shared through a server.
 - **Category:** what spending, income or a refund was for, such as
@@ -106,10 +106,11 @@ a requirement names its ID.
   *(not built)*
 - **F18. A user can set a budget for each category of spending and for each
   account, for the current month or a month to come.** *(not built)*
-- **F19. A user can see each budget against the month's spending in its
-  category or from its account so far.** *(not built)*
-- **F20. A user can be warned as spending nears a budget, and when it passes
-  it.** *(not built)*
+- **F19. A user can see each budget against what the month has used of it
+  so far: the spending in its category, or what was paid out of its
+  account.** *(not built)*
+- **F20. A user can be warned as a budget is nearly used, and when it is
+  passed.** *(not built)*
 
 ### Splitting built in
 
@@ -178,6 +179,9 @@ a requirement names its ID.
   it tells the user what it will read, what it keeps, and where it keeps
   it.**
 - **B16. Memento links its privacy policy.**
+- **B17. An account's budget counts all money paid out of that account in
+  the month, friends' shares included, less refunds paid back into it.**
+  Transfers between the user's own accounts don't count.
 
 ## Internal requirements
 

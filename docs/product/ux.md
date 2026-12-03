@@ -23,7 +23,8 @@ its light and dark themes follow the phone's setting.
 ## The map
 
 A bar at the bottom holds Month, Payments, Friends and More. Memento opens
-on Month. A notification opens the place it names.
+on Month. A notification opens the place it names. Names and amounts in
+quotes are made-up examples.
 
 ```
 Setup, at first launch, in three steps       F1 (not built), F5 (not built), F26 (not built); B15, B16
@@ -35,7 +36,9 @@ Setup, at first launch, in three steps       F1 (not built), F5 (not built), F26
   - "Allow"                                  → Android's notification permission, then step 3
   - "Not now"                                → step 3
   3. Looking back: "Here's what I found in the last 30 days:
-     63 payments, ₹41,200 spent."
+     63 payments, ₹41,200 spent." Payments found this way get no prompt
+     and are not marked later: they wait in Payments, counted with no
+     category
   - "Show me"                                → Month
   - "Add email alerts"                       → Mailbox
   states: step 3, with nothing found or no SMS permission, says so in a
@@ -61,12 +64,12 @@ Month, the home                              F11 (not built), F19 (not built), F
     the month just ended as its memento, then the gullaks full again
 
 Later                                        F6 (not built), F28 (not built)
-  - the payments marked later, newest first, each with its prompt's
-    words and buttons
+  - the payments marked later, newest first, each with the words and
+    buttons of a prompt; a payment leaves the list once it is answered,
+    as the requirements' term Marked later says
   - "Category"                               → Category list
   - "Note"                                   → Later, with a field for the
-                                               note; saving it takes the
-                                               payment off the list
+                                               note
   - "Split"                                  → Split
   - a payment                                → Payment
   states: empty, it says nothing is waiting; answering the last payment
@@ -109,6 +112,7 @@ Split                                        F22 (not built), F27 (not built)
   - who paid; the friends in it; each share
   - "Save"                                   → Payment
   - "Share with friends who use Memento", in the cloud build only
+                                             → Split, shared
   states: shares that don't add up to the amount say by how much, and
     "Save" waits (B6)
 
@@ -135,16 +139,16 @@ More, a list; each item opens a screen of its own
   - "Mailbox": its disclosure, connect, when it  F2 (not built)
     last checked, disconnect
   - "Import a statement"                         F3 (not built)
-  - "Read alerts again"                          F4 (not built)
+  - "Read alerts and statements again"          F4 (not built)
   - "Recent actions", each with "Oops?"          F16 (not built)
-  - "Where your data is"                         B14, Q5, Q10
+  - "Where your data is"                         F29 (not built)
   - "Export", "Import from a file"               F26 (not built)
   - "Delete all data", after its dialog          F25 (not built)
-  - "Diagnostic report": what it holds, then     Q10
+  - "Diagnostic report": what it holds, then     F30 (not built); Q10
     "Send", to Android's share sheet
   - "Privacy policy", in the browser             B16
 
-Where your data is                           B14, Q5, Q10, B16
+Where your data is                           F29 (not built); B14, B16, Q5, Q10
   - "Right here on this phone." Then what leaves it, only when the user
     does it: a file they export, a new phone set up from this one, a
     diagnostic report they send; and, in the local-only build, the one
@@ -162,7 +166,8 @@ Prompt, a notification                       F5 (not built), F7 (not built)
   - swiped away, meaning "later"             → where the user was; the
                                                payment stays marked later,
                                                with no reminder (B18)
-  states: a transfer offers "Note" only
+  states: a transfer offers "Note" only; once its payment is answered
+    anywhere, the prompt goes
 
 Sticky note, a prompt over the screen        F5 (not built), F7 (not built)
   - slides onto the screen with the prompt's words and buttons; "Note"
@@ -178,8 +183,8 @@ Category list, over the screen               F5 (not built), F13 (not built), F2
                                                off Later
 
 Daily summary, a notification, only with prompts off   F6 (not built), F7 (not built)
-  - that day's payments still without a category: the first few, and
-    how many more
+  - the payments recorded since the last summary and still without a
+    category: the first few, and how many more
   - the notification                         → Later
   states: not sent on a day with none
 
@@ -233,10 +238,10 @@ one exception.
 | State | How a place shows it |
 |---|---|
 | First use and empty | One sentence on what will fill the place, and the action that fills it. No tour. |
-| Loading | None for the data, which is on the phone (Q4). Long work, such as importing a statement, reading alerts again or exporting, shows its progress, goes on if the user leaves, and says by notification when it is done. |
+| Loading | None for the data, which is on the phone (Q4). Long work, such as importing a statement, reading alerts and statements again or exporting, shows its progress, goes on if the user leaves, and says by notification when it is done. |
 | Error | Next to the field or the action it concerns. A lasting problem in the background, such as the SMS permission withdrawn or a mailbox sign-in refused, is a banner on Month until it is fixed, and also a notification only when it stops payments being recorded. |
-| Offline | Everything works but fetching mail. Mailbox says when it last checked; no other place mentions it. |
-| Not allowed | A missing permission (SMS, notifications, or showing over other apps for the sticky note) is named in the place that needs it, with "Allow", which leads through its disclosure to Android's dialog, or to Android's settings once Android stops asking. |
+| Offline | Everything works but fetching mail and, in the cloud build, sharing splits. Mailbox says when it last checked; no other place mentions it. |
+| Not allowed | A missing permission (SMS, notifications, or showing over other apps for the sticky note) is named in the place that needs it, with "Allow". "Allow" leads to Android's dialog for SMS, through its disclosure (B15), and for notifications; to Android's settings screen for showing over other apps, which has no dialog; and to Android's settings for any permission once Android stops asking. |
 | Too much to show at once | Lists load as the user scrolls, grouped by day. A notification shows its first few payments and how many more. The shelf scrolls sideways. |
 
 ### Words
@@ -244,6 +249,9 @@ one exception.
 - **Language:** English, with Indian digit grouping and the rupee sign
   (₹1,25,000.50). Money out has a minus sign, money in a plus, and a
   transfer neither, with its two accounts. Colour is never the only sign.
+  An amount in another currency shows with its own sign and is never
+  added to rupees (B9): the headline, the gullaks and the mementos count
+  rupees only.
 - **Terms:** those of the [requirements](requirements.md#terms), as users
   see them. "Gullak" is a word of the voice, never the only name for
   anything.
@@ -255,14 +263,17 @@ one exception.
   actions are in Recent actions. Only an action that can't be undone asks
   first, in a dialog whose buttons name the action: deleting all data
   (F25), and disconnecting a mailbox, which deletes its sign-in (B13).
+- **Settings:** a setting whose effect isn't plain from its name has one
+  line under it saying what it does.
 - **Disclosures** (B15) come before Android's dialog for the SMS
   permission, and before a mailbox sign-in is asked for. Each is a screen
   of its own in the normal path, in the voice and complete: what Memento
-  reads, what for, what it keeps, where, and that it sends it nowhere, with
-  the privacy policy (B16). "I'll read your bank SMS to record your
-  payments. I keep only the bank alerts, on this phone, and send them
-  nowhere." Only "Allow" goes on; "Not now" and Back ask nothing. They are
-  written for Google Play's
+  reads, what for, what it keeps and where, and what leaves the phone:
+  nothing, for SMS; for a mailbox, only its sign-in, sent to the mailbox's
+  own server (Q5). Each links the privacy policy (B16). "I'll read your
+  bank SMS to record your payments. I keep only the bank alerts, on this
+  phone, and send them nowhere." Only "Allow" goes on; "Not now" and Back
+  ask nothing. They are written for Google Play's
   [prominent disclosure rule](../research/store-and-platform-rules.md#2-google-play-data-safety-section-and-privacy-policy).
 - **What Memento claims about its connections,** on Where your data is and
   in the disclosures, is only what Q5, B14 and Q10 state, which their

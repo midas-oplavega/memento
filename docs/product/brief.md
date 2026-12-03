@@ -113,8 +113,8 @@ paid, and declares that it collects SMS.
   category or a split. Email alerts are fetched from time to time rather
   than pushed, so their prompt comes later. A user who would rather not be
   asked at once can switch the instant one off, and get instead a daily
-  notification listing the spending, income and refunds still without a
-  category.
+  notification listing the day's spending, income and refunds still
+  without a category.
 - **Each payment once.** When an SMS, an email and a statement line report
   the same payment, it is recorded once.
 - **A true picture.** Transfers between the user's own accounts, credit card

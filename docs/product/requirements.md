@@ -1,0 +1,214 @@
+# Memento: requirements
+
+What Memento does and the qualities it must have, serving the goals in its
+[brief](brief.md). Each requirement has an ID that never passes to another:
+a removed one stays as its ID alone, marked *(removed)*. A test that proves
+a requirement names its ID.
+
+## Terms
+
+- **Account:** where the user's money is held or owed: a bank account, a
+  credit or debit card, or cash.
+- **Alert:** an SMS or email a bank sends the user about money moving into
+  or out of one of their accounts.
+- **Balance:** what a friend owes the user, or the user owes a friend.
+- **Bank:** a bank or card issuer that sends the user alerts or statements.
+- **Budget:** the amount the user plans to spend in one category in one
+  month.
+- **Build:** the local-only build, which has no server, or the cloud build,
+  which adds splits shared through a server.
+- **Category:** what spending or income was for, such as groceries or rent:
+  one of Memento's predefined categories, or one the user adds.
+- **Daily summary:** a notification, once a day, listing the spending and
+  income still without a category.
+- **Friend:** a person the user splits with, known to Memento by a name only
+  the user sees.
+- **Income:** money the user received that is theirs to keep, such as a
+  salary.
+- **Kind:** what a payment counts as: spending, income, a transfer, a refund
+  or a settlement.
+- **Note:** free text the user adds to a payment.
+- **Payment:** one movement of money that Memento records: into or out of
+  one of the user's accounts, or paid by a friend for something the user
+  shares.
+- **Prompt:** a notification asking the user about a payment as soon as it
+  is recorded.
+- **Refund:** money returned for earlier spending, a reversal included.
+- **Settlement:** a payment between the user and a friend, of any amount,
+  that changes their balance.
+- **Share:** the part of a split payment that one person bears.
+- **Source:** what reported a payment: an alert or a statement line.
+- **Spending:** money the user paid out for something of their own.
+- **Split:** a payment divided into shares between the user and one or more
+  friends.
+- **Statement:** a bank's file listing an account's payments over a period.
+- **Supported bank:** a bank whose alerts or statements Memento reads.
+- **Transfer:** a payment between two of the user's own accounts, such as a
+  credit card bill paid from a bank account.
+
+## Business requirements
+
+### Nothing to type
+
+- **F1. A user can have payments recorded from a supported bank's SMS
+  alerts as each SMS arrives.** *(not built)*
+- **F2. A user can connect their mailbox, and have payments recorded from
+  the email alerts of supported banks that reach it; and can disconnect
+  it.** *(not built)*
+- **F3. A user can import a supported bank's statement, and have recorded
+  the payments in it that no alert reported.** *(not built)*
+
+### Asked while they remember
+
+- **F4. A user is prompted about each payment recorded from an alert, and
+  can add a note, a category or a split from the prompt.** *(not built)*
+- **F5. A user gets a daily summary, and can give each payment in it a
+  category from there.** *(not built)*
+- **F6. A user can switch prompts off, and keep the daily summary.**
+  *(not built)*
+
+### Each payment once
+
+- **F7. A user can see the sources of each payment.** *(not built)*
+- **F8. A user can separate a payment that Memento recorded from the sources
+  of different payments, and join payments that are one.** *(not built)*
+
+### A true picture
+
+- **F9. A user can see all their payments, across their accounts, in one
+  list, and narrow it by account, category, kind, friend and date.**
+  *(not built)*
+- **F10. A user can see a month's income and spending, by category and by
+  account.** *(not built)*
+- **F11. A user can see the accounts their alerts and statements name, and
+  name each.** *(not built)*
+- **F12. A user can give a payment a category and a note.** *(not built)*
+- **F13. A user can correct a payment's kind, amount, account or date, and
+  delete a payment.** *(not built)*
+- **F14. A user can add a payment that no source reported, such as one in
+  cash or one a friend paid.** *(not built)*
+
+### A plan to spend against
+
+- **F15. A user can add, rename and remove categories of their own.**
+  *(not built)*
+- **F16. A user can set a budget for each category of spending, for the
+  current month or a month to come.** *(not built)*
+- **F17. A user can see each budget against the month's spending in its
+  category so far.** *(not built)*
+- **F18. A user is warned as spending in a category nears its budget, and
+  when it passes it.** *(not built)*
+
+### Splitting built in
+
+- **F19. A user can add, rename and remove friends.** *(not built)*
+- **F20. A user can split a payment, theirs or one a friend paid, between
+  themselves and friends, in shares they set.** *(not built)*
+- **F21. A user can see their balance with each friend, and the splits and
+  settlements behind it.** *(not built)*
+- **F22. A user can record a settlement of any amount with a friend, from a
+  payment Memento proposes as one or by adding it.** *(not built)*
+
+### Private
+
+- **F23. A user can delete all of Memento's data from the phone.**
+  *(not built)*
+
+### Later, splits shared with friends
+
+- **F24. A user of the cloud build can share a split with friends who also
+  use Memento, who see it and settle up with each other.** *(not built)*
+
+## Business rules
+
+- **B1. A payment is recorded once, however many sources report it.**
+- **B2. A payment recorded from a source has the amount, direction, account
+  and date the source gives.**
+- **B3. A failed or declined payment is not recorded.**
+- **B4. Transfers and settlements count as neither spending nor income. A
+  refund is not income: it reduces the spending in the category of the
+  payment it returns.**
+- **B5. A split payment is the user's spending only by the user's own
+  share.** The other shares are owed to the user, or, when a friend paid,
+  the user's share is owed to that friend.
+- **B6. A split's shares add up exactly to its amount.**
+- **B7. A balance is exactly what the splits and settlements between the
+  user and that friend add up to.**
+- **B8. Memento only proposes a payment as a settlement: the user makes it
+  one.**
+- **B9. Amounts are exact to the smallest unit of their currency, such as
+  the paisa, and amounts in different currencies are never added
+  together.**
+- **B10. Of the user's messages, Memento stores alerts only.** It keeps no
+  other SMS or email, a bank's one-time passwords and offers included.
+- **B11. Each source is kept with its raw text for as long as the payment
+  recorded from it.**
+- **B12. An email that claims to come from a bank is recorded as an alert
+  only once its sender is verified as that bank.**
+- **B13. Everything Memento stores stays on the phone until the user
+  deletes it or uninstalls Memento.** Deleting a payment deletes its
+  sources, and disconnecting a mailbox deletes its password.
+- **B14. Memento's data is left out of Android's backup to Google Drive.**
+  It moves only to a new phone set up from this one, and never with a
+  mailbox password. Checked by a person: a backup taken with Android's
+  backup tool holds none of it.
+- **B15. Before Memento asks for the SMS permission or a mailbox password,
+  it tells the user what it will read, what it keeps, and that it stays on
+  the phone.**
+- **B16. Memento links its privacy policy.**
+
+## Internal requirements
+
+- **Q1. Speed: a prompt comes within seconds.** Given Memento closed and the
+  phone locked, when an SMS alert from a supported bank arrives, then its
+  prompt shows within 10 seconds. Measured on the owner's phone over a
+  month of real alerts: at least 19 in 20 within 10 seconds.
+- **Q2. Freshness: an email alert is recorded within the hour.** Given a
+  connected mailbox and a network connection, when an email alert reaches
+  the mailbox, then its payment is recorded within an hour. Measured on the
+  owner's phone over a month: at least 19 in 20 within the hour.
+- **Q3. Reliability: no SMS alert is missed.** Given an SMS alert from a
+  supported bank in the phone's inbox, one that arrived while the phone was
+  off or Memento was stopped included, when Memento next runs, then the
+  alert is stored. Measured by an automated test on an emulator, and over a
+  month of the owner's use by comparing the inbox with what Memento stored.
+- **Q4. Speed: years of data stay quick.** Given 25,000 payments, when the
+  user opens a month's payments or budgets, then they show within one
+  second. Measured by an automated test on the owner's phone.
+- **Q5. Privacy: the local-only build talks only to the user's mail
+  server.** Given a day of use with a mailbox connected, when the build's
+  network traffic is recorded, then every connection goes to that
+  mailbox's server. Measured by qualification's "Where data goes" suite.
+- **Q6. Security: only Memento can read a mailbox password.** Given a
+  connected mailbox, when Memento's files, a transfer to a new phone and the
+  system log are read, then none holds the password in a form that can be
+  read. Measured by an automated test and at qualification.
+- **Q7. Privacy: nothing personal in the system log.** Given a day of use,
+  when the phone's system log is read, then it holds no alert text, amount,
+  account number, name or note from Memento. Measured at qualification.
+- **Q8. Durability: an update loses nothing.** Given data stored by any
+  earlier release, when Memento is updated, then every source, payment,
+  split, settlement and budget is still there, unchanged. Measured by an
+  automated test from each released version's stored data.
+- **Q9. Battery: Memento costs little power.** Given a day of use with a
+  mailbox connected, then Memento uses under 2% of the battery. Measured in
+  Android's battery usage on the owner's phone, over a week.
+
+### Not measured
+
+- How many payments are recorded without typing, and how soon they are
+  given a category and split: these are the brief's
+  [success criteria](brief.md#success-criteria), which the owner checks
+  against a month's statements.
+
+## Left out
+
+- **A backup off the phone, such as to Google Drive.** Everything stays on
+  the phone, so a lost phone loses its history.
+- **Tags.** Categories serve budgets and the picture of where money went; no
+  goal needs a second way to group payments.
+- **Reports beyond a month's totals,** such as charts, trends and
+  forecasts: no goal needs them.
+- **Bills, loans and reminders:** no goal needs them.
+- **Converting between currencies.** A payment in another currency stays in
+  that currency (B9).

@@ -112,8 +112,8 @@ paid, and declares that it collects SMS.
   notification asks what the payment was for, with one tap to add a note, a
   category or a split. Email alerts are fetched from time to time rather
   than pushed, so their prompt comes later. A daily notification lists the
-  payments still without a note or category, and a user who wants only that
-  can switch the instant one off.
+  payments still without a category, and a user who wants only that can
+  switch the instant one off.
 - **Each payment once.** When an SMS, an email and a statement line report
   the same payment, it is recorded once.
 - **A true picture.** Transfers between the user's own accounts, credit card

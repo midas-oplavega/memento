@@ -52,6 +52,8 @@ own devices, a website and splits shared with friends.
 
 - [Product brief](docs/product/brief.md): the problem Memento solves, for
   whom, its goals, and the rules it works within.
+- [Product requirements](docs/product/requirements.md): what Memento does
+  and the qualities it must have.
 - [Research](docs/research/): the sources behind the brief, each with the
   date it was read.
 - [Architecture decisions](docs/adr/): each choice that shapes the app, with

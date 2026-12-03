@@ -119,15 +119,15 @@ paid, and declares that it collects SMS.
 - **A true picture.** Transfers between the user's own accounts, credit card
   bill payments, refunds and friends paying back are not counted as
   spending or income, and failed or declined payments are not recorded.
-- **A plan to spend against.** The user sets a budget for each category of
-  spending for the month, sees what has been spent against it as payments
-  arrive, and is warned as a budget runs out.
+- **A plan to spend against.** The user sets a budget for the month for
+  each category of spending and each account, sees what has been spent
+  against it as payments arrive, and is warned as a budget runs out.
 - **Splitting built in.** Any payment can be split with friends, kept in the
   app as names only the user sees. Balances are tracked, and settling up
   can be for any amount.
 - **Private.** In the local-only build, everything stays on the phone: raw
-  messages, payments, accounts, budgets and splits. It moves only to a new
-  phone set up from it.
+  messages, payments, accounts, budgets and splits. It leaves the phone
+  only for a new phone set up from it, or in a file the user exports.
 - **Later, splits shared with friends.** An optional cloud build lets
   friends who also use Memento see the splits they are in, and settle up
   with each other. It is the only build with a server.

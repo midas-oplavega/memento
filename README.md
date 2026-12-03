@@ -28,12 +28,13 @@ forgotten the details.
   who prefer it.
 - **Multiple sources without duplicates.** Recognise when an SMS, an email
   and a statement line describe the same transaction.
-- **A plan to spend against.** Set a budget for each category of spending,
-  and see what has been spent against it as payments arrive.
+- **A plan to spend against.** Set a budget for each category of spending
+  and each account, and see what has been spent against it as payments arrive.
 - **Splitting built in.** Split any transaction with friends, track balances
   and settle up, including partial settlements.
 - **Private by default.** The first release is local-only: your data stays
-  on the phone, and moves only to a new phone set up from it.
+  on the phone, and leaves it only for a new phone set up from it, or in a
+  file you export.
 
 The first target is Android, with banks, cards and UPI in India.
 
@@ -42,7 +43,7 @@ The first target is Android, with banks, cards and UPI in India.
 The first release is local-only.
 
 - Raw messages, transactions and account details stay on the phone, and
-  move only to a new phone set up from it.
+  leave it only for a new phone set up from it, or in a file you export.
 - Splits use local names for friends, and nothing is synced.
 
 The design leaves room for a later cloud release, which is not scheduled. It

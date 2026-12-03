@@ -13,8 +13,8 @@ a requirement names its ID.
   or out of one of their accounts.
 - **Balance:** what a friend owes the user, or the user owes a friend.
 - **Bank:** a bank or card issuer that sends the user alerts or statements.
-- **Budget:** the amount the user plans to spend in one category in one
-  month.
+- **Budget:** the amount the user plans to spend in one category, or from
+  one account, in one month.
 - **Build:** the local-only build, which has no server, or the cloud build,
   which adds splits shared through a server.
 - **Category:** what spending, income or a refund was for, such as
@@ -22,6 +22,8 @@ a requirement names its ID.
   adds.
 - **Daily summary:** a notification, once a day, listing the spending,
   income and refunds still without a category.
+- **Diagnostic report:** a file Memento makes for the user to send its
+  developer when something goes wrong.
 - **Friend:** a person the user splits with, known to Memento by a name only
   the user sees.
 - **Income:** money the user receives to keep, such as a salary; not a
@@ -34,8 +36,8 @@ a requirement names its ID.
 - **Payment:** one movement of money that Memento records: into or out of
   one of the user's accounts, between two of them, or paid by a friend for
   something the user shares.
-- **Prompt:** a notification asking the user about a payment as soon as it
-  is recorded.
+- **Prompt:** a notification, or a small window over the screen if the user
+  chooses, asking the user about a payment as soon as it is recorded.
 - **Refund:** money returned for earlier spending, a reversal included.
 - **Settlement:** a payment between the user and a friend, of any amount,
   that changes their balance.
@@ -71,7 +73,8 @@ a requirement names its ID.
   alert, adding a note, a category or a split.** *(not built)*
 - **F6. A user can give a category to each payment in the daily summary,
   from the summary.** *(not built)*
-- **F7. A user can switch prompts off, and keep the daily summary.**
+- **F7. A user can choose whether prompts come as notifications or as small
+  windows over the screen, or switch them off and keep the daily summary.**
   *(not built)*
 
 ### Each payment once
@@ -94,36 +97,40 @@ a requirement names its ID.
   delete a payment.** *(not built)*
 - **F15. A user can add a payment that no source reported, such as one in
   cash or one a friend paid.** *(not built)*
+- **F16. A user can undo their recent actions, such as importing the wrong
+  statement or adding a payment by mistake.** *(not built)*
 
 ### A plan to spend against
 
-- **F16. A user can add, rename and remove categories of their own.**
+- **F17. A user can add, rename and remove categories of their own.**
   *(not built)*
-- **F17. A user can set a budget for each category of spending, for the
-  current month or a month to come.** *(not built)*
-- **F18. A user can see each budget against the month's spending in its
-  category so far.** *(not built)*
-- **F19. A user can be warned as spending in a category nears its budget,
-  and when it passes it.** *(not built)*
+- **F18. A user can set a budget for each category of spending and for each
+  account, for the current month or a month to come.** *(not built)*
+- **F19. A user can see each budget against the month's spending in its
+  category or from its account so far.** *(not built)*
+- **F20. A user can be warned as spending nears a budget, and when it passes
+  it.** *(not built)*
 
 ### Splitting built in
 
-- **F20. A user can add, rename and remove friends.** *(not built)*
-- **F21. A user can split a payment, theirs or one a friend paid, between
+- **F21. A user can add, rename and remove friends.** *(not built)*
+- **F22. A user can split a payment, theirs or one a friend paid, between
   themselves and friends, in shares they set.** *(not built)*
-- **F22. A user can see their balance with each friend, and the splits and
+- **F23. A user can see their balance with each friend, and the splits and
   settlements behind it.** *(not built)*
-- **F23. A user can record a settlement of any amount with a friend, from a
+- **F24. A user can record a settlement of any amount with a friend, from a
   payment Memento proposes as one or by adding it.** *(not built)*
 
 ### Private
 
-- **F24. A user can delete all of Memento's data from the phone.**
+- **F25. A user can delete all of Memento's data from the phone.**
   *(not built)*
+- **F26. A user can export all their data to a file, and import it into
+  Memento on another phone.** *(not built)*
 
 ### Later, splits shared with friends
 
-- **F25. A user of the cloud build can share a split with friends who also
+- **F27. A user of the cloud build can share a split with friends who also
   use Memento, who see it and settle up with each other.** *(not built)*
 
 ## Business rules
@@ -156,9 +163,10 @@ a requirement names its ID.
   uninstalls Memento.** Deleting a payment deletes its sources, and
   disconnecting a mailbox deletes its sign-in.
 - **B14. Memento's data is left out of Android's backup to Google Drive.**
-  It moves only in a transfer to a new phone set up from this one, and that
-  transfer leaves out the mailbox sign-in. Checked by a person on a release
-  build, with the cloud backup and device-to-device tests of Android's
+  It leaves the phone only in a transfer to a new phone set up from this
+  one, in a file the user exports (F26), or in a diagnostic report the user
+  sends (Q10), and none of them holds the mailbox sign-in. Checked by a person on a release build, with the cloud backup
+  and device-to-device tests of Android's
   [Test backup and restore](https://developer.android.com/identity/data/testingbackup)
   guide: after the backup is restored, Memento holds none of its data;
   after the transfer, it holds its data but no mailbox sign-in.
@@ -189,8 +197,9 @@ a requirement names its ID.
 - **Q5. Privacy: the local-only build talks only to the user's mail
   server.** Given a day of use with a mailbox connected, when the build's
   network traffic is recorded, then the only server Memento connects to is
-  that mailbox's. Looking up that server's address, and pages Memento opens
-  in the user's browser, such as its privacy policy, are not Memento's
+  that mailbox's. Looking up that server's address, pages Memento opens in
+  the user's browser, such as its privacy policy, and files the user sends
+  through another app, such as a diagnostic report, are not Memento's
   connections. Measured by qualification's "Where data goes" suite.
 - **Q6. Security: only Memento can read a mailbox sign-in.** Given a
   connected mailbox, when Memento's files and the system log are read, then
@@ -209,6 +218,13 @@ a requirement names its ID.
   mailbox connected, when Android's battery usage is read at its end, then
   Memento has used under 2% of the battery. Measured over a week on the
   owner's phone.
+- **Q10. Supportability: a fault can be traced from a report the user
+  shares.** Given errors Memento met in the last 7 days, when the user asks
+  for a diagnostic report, then it holds Memento's version, Android's
+  version and those errors, but no alert text, amount, account number, name
+  or note; the user sees what it holds; and it leaves the phone only if the
+  user sends it through an app they choose. Measured by an automated test
+  of the report, and at qualification.
 
 ### Not measured
 
@@ -219,8 +235,8 @@ a requirement names its ID.
 
 ## Left out
 
-- **A backup off the phone, such as to Google Drive.** The brief keeps
-  everything on the phone, so a lost phone loses its history.
+- **A backup to Google Drive or any server.** The brief keeps everything on
+  the phone: a user who wants a copy exports it (F26).
 - **Tags.** Categories serve budgets and the picture of where money went; no
   goal needs a second way to group payments.
 - **Reports beyond a month's totals,** such as charts, trends and

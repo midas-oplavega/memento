@@ -64,10 +64,13 @@ Month, the home                              F11 (not built), F19 (not built), F
     the month just ended as its memento, then the gullaks full again
 
 Later                                        F6 (not built), F28 (not built)
-  - the payments marked later, newest first, each with the words and
-    buttons of a prompt; a payment leaves the list once it is answered,
-    as the requirements' term Marked later says
+  - the payments marked later, newest first; a payment leaves the list
+    once it is answered, as the requirements' term Marked later says
+  - asked by its prompt: the words and buttons of a prompt
+  - listed in a daily summary: the categories in a row, with "Note" and
+    "Split"; only a category answers it
   - "Category"                               → Category list
+  - a category, on a row from a summary      → Later, the payment gone
   - "Note"                                   → Later, with a field for the
                                                note
   - "Split"                                  → Split
@@ -183,8 +186,9 @@ Category list, over the screen               F5 (not built), F13 (not built), F2
                                                off Later
 
 Daily summary, a notification, only with prompts off   F6 (not built), F7 (not built)
-  - the payments recorded since the last summary and still without a
-    category: the first few, and how many more
+  - the payments recorded since the last summary, or since prompts were
+    switched off, and still without a category: the first few, and how
+    many more
   - the notification                         → Later
   states: not sent on a day with none
 
@@ -268,9 +272,9 @@ one exception.
 - **Disclosures** (B15) come before Android's dialog for the SMS
   permission, and before a mailbox sign-in is asked for. Each is a screen
   of its own in the normal path, in the voice and complete: what Memento
-  reads, what for, what it keeps and where, and what leaves the phone:
-  nothing, for SMS; for a mailbox, only its sign-in, sent to the mailbox's
-  own server (Q5). Each links the privacy policy (B16). "I'll read your
+  reads, what for, what it keeps and where, and what Memento sends off
+  the phone: nothing, for SMS; for a mailbox, only its sign-in, to the
+  mailbox's own server (Q5). Each links the privacy policy (B16). "I'll read your
   bank SMS to record your payments. I keep only the bank alerts, on this
   phone, and send them nowhere." Only "Allow" goes on; "Not now" and Back
   ask nothing. They are written for Google Play's

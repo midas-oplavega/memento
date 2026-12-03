@@ -22,7 +22,8 @@ a requirement names its ID.
   adds.
 - **Daily summary:** a notification, once a day, for a user who has
   switched prompts off, listing the spending, income and refunds recorded
-  since the one before and still without a category.
+  since the one before, or since prompts were switched off, and still
+  without a category.
 - **Diagnostic report:** a file Memento makes for the user to send its
   developer when something goes wrong.
 - **Friend:** a person the user splits with, known to Memento by a name only
@@ -80,8 +81,8 @@ a requirement names its ID.
 - **F7. A user can choose whether prompts come as notifications or as small
   windows over the screen, or switch them off and have a daily summary
   instead.** *(not built)*
-- **F28. A user can see the payments marked later, and answer each there,
-  adding a note, a category or a split.** *(not built)*
+- **F28. A user can see the payments marked later, and answer each
+  there.** *(not built)*
 
 ### Each payment once
 

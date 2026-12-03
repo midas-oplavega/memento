@@ -160,13 +160,17 @@ a requirement names its ID.
 - **B12. An email that claims to come from a bank but was not sent by it is
   never recorded as an alert.**
 - **B13. Memento keeps everything it stores until the user deletes it or
-  uninstalls Memento.** Deleting a payment deletes its sources, and
-  disconnecting a mailbox deletes its sign-in.
+  uninstalls Memento,** apart from its record of recent actions, kept while
+  they can be undone (F16), and its log, kept for 7 days (Q10). A deleted
+  payment and its sources are gone once the deletion can no longer be
+  undone. Deleting all data (F25) can't be undone, and disconnecting a
+  mailbox deletes its sign-in.
 - **B14. Memento's data is left out of Android's backup to Google Drive.**
   It leaves the phone only in a transfer to a new phone set up from this
-  one, in a file the user exports (F26), or in a diagnostic report the user
-  sends (Q10), and none of them holds the mailbox sign-in. Checked by a person on a release build, with the cloud backup
-  and device-to-device tests of Android's
+  one, or in a file the user exports (F26), and neither holds the mailbox
+  sign-in. A diagnostic report holds none of it (Q10). Checked by a person
+  on a release build, with the cloud backup and device-to-device tests of
+  Android's
   [Test backup and restore](https://developer.android.com/identity/data/testingbackup)
   guide: after the backup is restored, Memento holds none of its data;
   after the transfer, it holds its data but no mailbox sign-in.
@@ -177,11 +181,11 @@ a requirement names its ID.
 
 ## Internal requirements
 
-- **Q1. Speed: a prompt comes within seconds.** Given prompts switched on,
-  Memento closed and the phone locked, when SMS alerts from a supported
-  bank arrive, then at least 19 in 20 of their prompts show within 10
-  seconds of the SMS. Measured over a month on the owner's phone, where
-  real alerts arrive.
+- **Q1. Speed: a prompt comes within seconds.** Given prompts switched on as
+  notifications, Memento closed and the phone locked, when SMS alerts from
+  a supported bank arrive, then at least 19 in 20 of their prompts show
+  within 10 seconds of the SMS. Measured over a month on the owner's phone,
+  where real alerts arrive.
 - **Q2. Freshness: an email alert is recorded within the hour.** Given a
   connected mailbox and a network connection, when email alerts reach the
   mailbox, then at least 19 in 20 of their payments are recorded within an
@@ -218,11 +222,12 @@ a requirement names its ID.
   mailbox connected, when Android's battery usage is read at its end, then
   Memento has used under 2% of the battery. Measured over a week on the
   owner's phone.
-- **Q10. Supportability: a fault can be traced from a report the user
-  shares.** Given errors Memento met in the last 7 days, when the user asks
-  for a diagnostic report, then it holds Memento's version, Android's
-  version and those errors, but no alert text, amount, account number, name
-  or note; the user sees what it holds; and it leaves the phone only if the
+- **Q10. Supportability: the user can share Memento's recent log, and
+  nothing personal.** Given 7 days of use, when the user asks for a
+  diagnostic report, then it holds Memento's version, Android's version and
+  Memento's log of those 7 days: what it was doing, and each error and
+  where it arose. It holds no alert text, amount, account number, name or
+  note; the user sees what it holds; and it leaves the phone only if the
   user sends it through an app they choose. Measured by an automated test
   of the report, and at qualification.
 

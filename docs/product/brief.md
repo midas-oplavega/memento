@@ -208,8 +208,8 @@ links. Nothing here says that Memento complies with a rule.
 - whether a Gmail route with no server also needs Google's yearly security
   assessment, on which Google's pages disagree;
 - whether writing an app that runs only on the user's phone makes the
-  developer a "Data Fiduciary", and how the act applies to the cloud
-  build's server;
+  developer a "Data Fiduciary", whether receiving the diagnostic reports
+  users send does, and how the act applies to the cloud build's server;
 - whether every UPI payment is an "electronic banking transaction" under
   RBI's rules;
 - the alert rules for banks other than commercial banks, which were not
@@ -254,6 +254,7 @@ through the App Store. Apple's and Google's current terms were not read.
 | Payments, accounts, notes, categories and budgets | The user's own record and plan | The phone |
 | Friends' names, splits and settlements | Splitting and settling up | The phone |
 | Mail address and app password | Fetching email alerts | The phone, encrypted, out of backups |
+| Diagnostic report: versions and Memento's log, with no alert text, amounts, account numbers, names or notes | Tracing a fault the user reports | The phone; the developer, when the user sends it, with the sender's address |
 
 The cloud build's server holds the shared split and settlement records and
 the sign-in of the people in them, each visible to the people in that

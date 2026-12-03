@@ -33,8 +33,7 @@ forgotten the details.
 - **Splitting built in.** Split any transaction with friends, track balances
   and settle up, including partial settlements.
 - **Private by default.** The first release is local-only: your data stays
-  on the phone, and leaves it only for a new phone set up from it, or in a
-  file you export.
+  on the phone, and moves only to a new phone set up from it.
 
 The first target is Android, with banks, cards and UPI in India.
 
@@ -43,7 +42,7 @@ The first target is Android, with banks, cards and UPI in India.
 The first release is local-only.
 
 - Raw messages, transactions and account details stay on the phone, and
-  leave it only for a new phone set up from it, or in a file you export.
+  move only to a new phone set up from it.
 - Splits use local names for friends, and nothing is synced.
 
 The design leaves room for a later cloud release, which is not scheduled. It

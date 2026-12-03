@@ -11,8 +11,9 @@ bank accounts, cards and UPI, who pays for friends and is paid back. They
 meet Memento in three situations:
 - **just after paying,** on the move, with one hand and a few seconds: a
   prompt asks what the payment was for;
-- **once a day,** for a minute: the day's payments with no category,
-  cleared one tap at a time;
+- **when they choose,** for a minute: the payments whose prompts they
+  skipped, waiting quietly in Later; with prompts off, a daily summary
+  asks instead;
 - **around the turn of the month,** for a few minutes: where the money
   went, and the plan for the next month.
 
@@ -40,14 +41,11 @@ Setup, at first launch, in three steps       F1 (not built), F5 (not built), F26
   states: step 3, with nothing found or no SMS permission, says so in a
     sentence and offers "Add email alerts" and "Import a statement"
 
-Month, the home                              F6 (not built), F11 (not built), F19 (not built)
+Month, the home                              F11 (not built), F19 (not built), F28 (not built)
   - the headline: the month's spending, and what is left of its category
     budgets together: "₹18,200 spent in December, ₹6,800 left in your plan"
-  - the day's stack: the day's spending, income and refunds with no
-    category, a card each, with the categories in a row on the card
-  - a category on a card                     → Month, the card gone; the
-                                               last card stamps the day "closed"
-  - a card                                   → Payment
+  - "3 for later", only while any payment is marked later
+                                             → Later
   - the shelf: a gullak for each budget, its name and amounts under it
   - a gullak                                 → Payments, narrowed to its
                                                category or account and month
@@ -59,9 +57,20 @@ Month, the home                              F6 (not built), F11 (not built), F1
   - a category or an account                 → Payments, narrowed
   - "Earlier months"                         → Mementos
   states: with no budget, the headline gives the spending alone, and the
-    shelf is one line with "Set budgets"; a day with nothing left to
-    clear shows no stack; the first open of a month shows the month just
-    ended as its memento, then the gullaks full again
+    shelf is one line with "Set budgets"; the first open of a month shows
+    the month just ended as its memento, then the gullaks full again
+
+Later                                        F6 (not built), F28 (not built)
+  - the payments marked later, newest first, each with its prompt's
+    words and buttons
+  - "Category"                               → Category list
+  - "Note"                                   → Later, with a field for the
+                                               note; saving it takes the
+                                               payment off the list
+  - "Split"                                  → Split
+  - a payment                                → Payment
+  states: empty, it says nothing is waiting; answering the last payment
+    stamps the list "all done"
 
 Mementos                                     F11 (not built), F19 (not built), F23 (not built)
   - a card for each month ended, newest first, its story in plain
@@ -122,7 +131,7 @@ More, a list; each item opens a screen of its own
   - "Accounts": name each, add one such as cash  F12 (not built)
   - "Categories": add, rename, remove            F17 (not built)
   - "Prompts": as notifications, as sticky       F7 (not built)
-    notes, or off with the daily summary only
+    notes, or off, with a daily summary instead
   - "Mailbox": its disclosure, connect, when it  F2 (not built)
     last checked, disconnect
   - "Import a statement"                         F3 (not built)
@@ -151,24 +160,28 @@ Prompt, a notification                       F5 (not built), F7 (not built)
   - "Split"                                  → Split
   - the prompt                               → Payment
   - swiped away, meaning "later"             → where the user was; the
-                                               payment waits in the day's stack
+                                               payment stays marked later,
+                                               with no reminder (B18)
   states: a transfer offers "Note" only
 
 Sticky note, a prompt over the screen        F5 (not built), F7 (not built)
   - slides onto the screen with the prompt's words and buttons; "Note"
     is typed on the sticky note
   - swiped away, meaning "later"             → where the user was; the
-                                               payment waits in the day's stack
+                                               payment stays marked later,
+                                               with no reminder (B18)
 
-Category list, over the screen               F5 (not built), F13 (not built)
+Category list, over the screen               F5 (not built), F13 (not built), F28 (not built)
   - the categories
   - a category                               → where the user was, the
-                                               prompt gone
+                                               prompt gone, or the payment
+                                               off Later
 
-Daily summary, a notification                F6 (not built)
-  - the day's stack: its first few payments, and how many more
-  - the notification                         → Month, the day's stack first
-  states: not sent when the day's stack is empty
+Daily summary, a notification, only with prompts off   F6 (not built), F7 (not built)
+  - that day's payments still without a category: the first few, and
+    how many more
+  - the notification                         → Later
+  states: not sent on a day with none
 
 Budget warning, a notification               F20 (not built)
   - "Food: ₹600 left of ₹8,000 for December", or "Food is ₹1,200 over
@@ -209,8 +222,8 @@ one exception.
 - **The memento of each month:** when a month ends, it becomes a card
   telling its story in plain sentences, kept on a shelf, so a year is
   twelve keepsakes.
-- **Closing the day:** giving the last card of the day's stack its
-  category stamps the day "closed".
+- **Clearing Later:** answering the last payment marked later stamps the
+  list "all done".
 - **Sticky notes:** the prompt over the screen, and the friends' balances
   on a board, a note peeled off when its balance is settled.
 - **"Done. Oops?"** for undo.
@@ -224,7 +237,7 @@ one exception.
 | Error | Next to the field or the action it concerns. A lasting problem in the background, such as the SMS permission withdrawn or a mailbox sign-in refused, is a banner on Month until it is fixed, and also a notification only when it stops payments being recorded. |
 | Offline | Everything works but fetching mail. Mailbox says when it last checked; no other place mentions it. |
 | Not allowed | A missing permission (SMS, notifications, or showing over other apps for the sticky note) is named in the place that needs it, with "Allow", which leads through its disclosure to Android's dialog, or to Android's settings once Android stops asking. |
-| Too much to show at once | Lists load as the user scrolls, grouped by day. A notification shows its first few payments and how many more. The day's stack shows its top card and how many are under it; the shelf scrolls sideways. |
+| Too much to show at once | Lists load as the user scrolls, grouped by day. A notification shows its first few payments and how many more. The shelf scrolls sideways. |
 
 ### Words
 
@@ -260,13 +273,15 @@ one exception.
 - **Screens,** for the places of the bottom bar and those they lead to.
   Back goes where Android's back goes.
 - **Notifications:** the prompt, the daily summary, a budget warning, long
-  work done, and a problem that stops payments being recorded. Each kind
-  has its own notification channel, which the user can turn off in
+  work done, and a problem that stops payments being recorded. Memento
+  asks about a payment once (B18): a prompt with no answer is never
+  repeated, and nothing reminds the user of Later. Each kind has its own
+  notification channel, which the user can turn off in
   Android's settings. Those that show amounts are private on the lock
   screen, with a version that says only "Payment recorded", so the phone's
   settings decide whether amounts show there.
-- **Windows over another app,** opened only from a prompt: the category
-  list, and the sticky note when the user chooses it (F7).
+- **Windows over the screen:** the category list, opened from a prompt
+  or from Later, and the sticky note when the user chooses it (F7).
 - **The undo bar,** Android's message at the bottom of a screen, after any
   change that can be undone.
 - **Dialogs,** only before an action that can't be undone.

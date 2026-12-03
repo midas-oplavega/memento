@@ -112,8 +112,8 @@ paid, and declares that it collects SMS.
   notification asks what the payment was for, with one tap to add a note, a
   category or a split. Email alerts are fetched from time to time rather
   than pushed, so their prompt comes later. A daily notification lists the
-  payments still without a category, and a user who wants only that can
-  switch the instant one off.
+  spending, income and refunds still without a category, and a user who
+  wants only that can switch the instant one off.
 - **Each payment once.** When an SMS, an email and a statement line report
   the same payment, it is recorded once.
 - **A true picture.** Transfers between the user's own accounts, credit card
@@ -126,7 +126,8 @@ paid, and declares that it collects SMS.
   app as names only the user sees. Balances are tracked, and settling up
   can be for any amount.
 - **Private.** In the local-only build, everything stays on the phone: raw
-  messages, payments, accounts, budgets and splits.
+  messages, payments, accounts, budgets and splits. It moves only to a new
+  phone set up from it.
 - **Later, splits shared with friends.** An optional cloud build lets
   friends who also use Memento see the splits they are in, and settle up
   with each other. It is the only build with a server.
@@ -152,8 +153,9 @@ After a month of the owner's own use:
 - at least 90% of the month's payments are recorded without typing, checked
   by hand against that month's bank and card statements;
 - every shared expense is split within a day of the payment;
-- every payment has a category within a day of being recorded, and the owner
-  has set the next month's budgets in Memento before it starts.
+- every spending, income and refund has a category within a day of being
+  recorded, and the owner has set the next month's budgets in Memento before
+  it starts.
 
 ## Cost and business model
 

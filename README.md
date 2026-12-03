@@ -32,8 +32,8 @@ forgotten the details.
   and see what has been spent against it as payments arrive.
 - **Splitting built in.** Split any transaction with friends, track balances
   and settle up, including partial settlements.
-- **Private by default.** The first release is local-only, and nothing leaves
-  the device.
+- **Private by default.** The first release is local-only: nothing leaves
+  the phone, apart from moving to a new phone set up from it.
 
 The first target is Android, with banks, cards and UPI in India.
 
@@ -41,7 +41,8 @@ The first target is Android, with banks, cards and UPI in India.
 
 The first release is local-only.
 
-- Raw messages, transactions and account details never leave the device.
+- Raw messages, transactions and account details stay on the phone, and
+  move only to a new phone set up from it.
 - Splits use local names for friends, and nothing is synced.
 
 The design leaves room for a later cloud release, which is not scheduled. It

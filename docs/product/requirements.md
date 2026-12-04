@@ -20,8 +20,10 @@ a requirement names its ID.
 - **Category:** what spending, income or a refund was for, such as
   groceries or rent: one of Memento's predefined categories, or one the user
   adds.
-- **Daily summary:** a notification, once a day, listing the spending,
-  income and refunds still without a category.
+- **Daily summary:** a notification, once a day, for a user who has
+  switched prompts off, listing the spending, income and refunds recorded
+  since the one before, or since prompts were switched off, and still
+  without a category.
 - **Diagnostic report:** a file Memento makes for the user to send its
   developer when something goes wrong.
 - **Friend:** a person the user splits with, known to Memento by a name only
@@ -32,6 +34,9 @@ a requirement names its ID.
   or a settlement.
 - **Mailbox sign-in:** what lets Memento read the user's mailbox, such as an
   app password.
+- **Marked later:** said of a payment Memento has asked about that has no
+  answer yet: after its prompt, no note, category or split; after a daily
+  summary, no category.
 - **Note:** free text the user adds to a payment.
 - **Payment:** one movement of money that Memento records: into or out of
   one of the user's accounts, between two of them, or paid by a friend for
@@ -74,8 +79,10 @@ a requirement names its ID.
 - **F6. A user can give a category to each payment in the daily summary,
   from the summary.** *(not built)*
 - **F7. A user can choose whether prompts come as notifications or as small
-  windows over the screen, or switch them off and keep the daily summary.**
-  *(not built)*
+  windows over the screen, or switch them off and have a daily summary
+  instead.** *(not built)*
+- **F28. A user can see the payments marked later, and answer each
+  there.** *(not built)*
 
 ### Each payment once
 
@@ -128,6 +135,10 @@ a requirement names its ID.
   *(not built)*
 - **F26. A user can export all their data to a file, and import it into
   Memento on another phone.** *(not built)*
+- **F29. A user can see where their data is kept, and when it leaves the
+  phone.** *(not built)*
+- **F30. A user can make a diagnostic report, see what it holds, and send
+  it through an app they choose.** *(not built)*
 
 ### Later, splits shared with friends
 
@@ -182,6 +193,9 @@ a requirement names its ID.
 - **B17. An account's budget counts all money paid out of that account in
   the month, friends' shares included, less refunds paid back into it.**
   Transfers between the user's own accounts don't count.
+- **B18. Memento asks about a payment once:** by its prompt, or, with
+  prompts switched off, in one daily summary. A payment marked later gets
+  no reminder.
 
 ## Internal requirements
 

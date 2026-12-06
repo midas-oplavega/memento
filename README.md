@@ -57,6 +57,8 @@ own devices, a website and splits shared with friends.
   and the qualities it must have.
 - [UX design](docs/product/ux.md): how users meet Memento, its places,
   and the conventions every screen follows.
+- [Architecture](docs/product/architecture.md): how Memento is built, its
+  parts, the rules its structure holds, and where its data goes.
 - [Research](docs/research/): the sources behind the brief, each with the
   date it was read.
 - [Architecture decisions](docs/adr/): each choice that shapes the app, with

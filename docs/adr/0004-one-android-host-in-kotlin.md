@@ -29,10 +29,24 @@ backup and transfer rules.
 - **One background entry point.** For every event while Memento is closed,
   and for capture and long work at any time, the host starts one headless
   Dart engine, or hands the event to the one running, through one entry
-  point. Events wait their turn.
+  point. Events go in order of urgency: an SMS first, then a prompt's
+  answer, then a timer's work.
+- **Long work doesn't hold an SMS:** it runs in a Dart isolate of its own
+  in the background engine, with its own database connection.
+- **Each run is kept alive by Android's own means:** an SMS's run by the
+  receiver holding its broadcast open, then by an expedited job; long work
+  by a foreground service with its progress notification; timers by
+  periodic jobs persisted across restarts.
 - **One channel** carries every call between Dart and Kotlin.
 - **The host tells the app engine** when the background engine has written,
   so its screens refresh.
+- **Windows over the screen,** the category list and the sticky note, are
+  drawn with Android's own views, from what the prompt carries, so
+  answering one needs no engine to start before it shows.
+- **The host gives the database's path** in the app's own storage, so the
+  storage adapter opens it with drift and its `sqlite3` package, and
+  drift's Flutter package, which brings in the `path_provider` plugin to
+  find that path, is not used.
 
 It adds no dependency.
 
@@ -52,6 +66,10 @@ It adds no dependency.
   Engine"), which makes Q1 and the screens' refresh harder to get right;
   the SMS plugin's last release was 20 months old; and the sticky note
   would still need Kotlin or another plugin.
+- **The windows over the screen drawn by Flutter,** in a see-through
+  screen of the app engine. Rejected: the app engine would have to start
+  before the category list or the sticky note could show, which a prompt's
+  answer shouldn't wait on.
 
 ## Consequences
 
@@ -61,5 +79,8 @@ It adds no dependency.
   engine.
 - **Capture has one path,** in the background engine, whether or not the
   app is open.
+- **The windows over the screen are Android views,** apart from the
+  Flutter screens, so their look and words follow the UX design on their
+  own.
 - **The iPhone version needs a host of its own,** in Swift, behind the same
   channel.

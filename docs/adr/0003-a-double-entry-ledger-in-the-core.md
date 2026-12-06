@@ -19,7 +19,10 @@ must add up: integrity is in the smallest set of its
 - exact amounts, never added across currencies (B9);
 - an account's budget counting all money paid out of it, less refunds, but
   not transfers (B17);
-- a kind the user can correct (F14).
+- a kind the user can correct (F14);
+- a payment's amount, direction, accounts and date taken from its sources
+  until the user corrects them (B2), and kept unchanged when its sources
+  are recorded again (F4, Q8).
 
 What is stored is in Memento's public interface: every release opens what
 any earlier one stored (Q8). The shape of a payment is therefore hard to
@@ -47,6 +50,10 @@ The core keeps a double-entry ledger.
   stored as running sums.
 - **Sources stay apart from payments:** one payment can have several
   sources (B1), each kept with its raw text (B11).
+- **A payment keeps which of its values the user set:** its amount,
+  direction, accounts, date and kind, each marked when the user corrects
+  it (F14). Recording its sources again (F4) rewrites only the values the
+  user hasn't set.
 
 ## Options considered
 
@@ -69,6 +76,7 @@ The core keeps a double-entry ledger.
   measured on them.
 - **The screens show payments, not entries.** The ledger maps between the
   two, and the requirements' terms stay the user's words.
-- **Correcting a payment rewrites its entries** in one transaction.
+- **Correcting a payment rewrites its entries** in one transaction, and
+  marks the values the user set, so recording again keeps them.
 - **The entries' shape is part of the stored data,** so changing it is a
   migration, tested as Q8 asks.

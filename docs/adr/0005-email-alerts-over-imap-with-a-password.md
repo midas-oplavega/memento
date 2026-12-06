@@ -21,8 +21,9 @@ IMAP.
 
 ## Decision
 
-- **Memento reads mail over IMAP with TLS,** signed in with a password the
-  user gives it, such as a Gmail app password. It signs in through no
+- **Memento reads mail over IMAP with TLS from the first byte,** never
+  upgraded from plain text, signed in with a password the user gives it,
+  such as a Gmail app password. It signs in through no
   Google or Microsoft service, which would mean talking to a server besides
   the mailbox's, against Q5. So Outlook.com is not read.
 - **The background engine fetches on a timer,** about every 30 minutes when
@@ -31,7 +32,13 @@ IMAP.
   the senders the bank parsers know.
 - **The sender is checked** from the authentication result the mailbox's
   provider recorded in the message: the email is trusted as an alert only
-  when it passes for the bank's domain (B12).
+  when it passes for the bank's domain (B12). Only the
+  `Authentication-Results` field that carries the provider's own
+  identifier is read: a sender can write such a field into its message,
+  and a reader interprets one only when its identifier is one it trusts
+  ([RFC 8601](https://www.rfc-editor.org/rfc/rfc8601), sections 2.5, 4.1 and 5,
+  read on 2026-12-06). B12's test includes an email carrying a forged
+  field that says it passed.
 
 The IMAP library is chosen by the change that builds F2, as a dependency on
 the owner's word.

@@ -34,10 +34,15 @@ versions are measured against it.
 - **The export file's format:** a file from any release imports into that
   release or a later one
   ([F26](docs/product/architecture.md#moving-to-a-new-phone)).
-- **The app's identity:** its Android application ID and the certificate it
-  is signed with. An update installs over an earlier release, keeping its
+- **The app's identity:** its Android application ID and the key it is
+  signed with. An update installs over an earlier release, keeping its
   data, only with both unchanged
-  ([Containers](docs/product/architecture.md#containers)).
+  ([Containers](docs/product/architecture.md#containers),
+  [the signing key](docs/product/architecture.md#technical-risks)).
+- **The addresses each release has built in:** the privacy policy's (B16),
+  which Google Play also asks for, and the one Memento names for sending
+  diagnostic reports (F30). Moving either breaks the releases that hold
+  it.
 
 ## Districts
 

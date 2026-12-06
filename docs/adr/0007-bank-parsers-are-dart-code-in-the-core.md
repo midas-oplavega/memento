@@ -22,7 +22,12 @@ use anonymised copies ([brief](../product/brief.md#security)).
 - **Each supported bank's messages are read by parsers written in Dart in
   the core,** one for each bank and kind of message: SMS, email or
   statement. Each knows its bank's SMS headers and email senders, and is
-  tested on anonymised copies, a forged sender among them.
+  tested on anonymised copies, another sender among them.
+- **A parser places each message under its bank's header** as an alert,
+  as one of the bank's other messages, such as a one-time password or an
+  offer, or as one it can't place. Only alerts are kept (B10); the ones it
+  can't place are counted, so a bank's new wording shows on the phone
+  before payments go missing for long.
 - **Parsers ship with the app:** a parser changes in a release.
 - **Each source is kept with its raw text and the version of the parser
   that read it,** so F4 reads again the sources an update's parsers read

@@ -241,7 +241,7 @@ flowchart TB
 | Budgets | `budgets` | A month's totals (F11), budgets (F18, F19, B17), warnings (F20) and mementos. *(not built)* |
 | Splits | `splits` | Shares (B5, B6), balances (B7), settlements, and payments proposed as one (B8). *(not built)* |
 | Your data | `data` | Export and import (F26), deleting all data (F25), where the data is (F29), and the diagnostic report (F30, Q10). *(not built)* |
-| Screens | Each place's district; the shell, navigation and theme in `base` | The UX design's places. *(not built)* |
+| Screens | Each place's district; the shell, navigation and theme in `base` | The UX design's places. How a place draws its data, such as a budget as a gullak, is the screen's alone: the core holds no drawing. *(not built)* |
 | Background entry point | `base` | The one Dart entry point the host starts; hands each event to the core. *(not built)* |
 | Storage adapter | `base` | The schema, its migrations (Q8) and its queries, through drift (ADR 2). *(not built)* |
 | Mail adapter | `capture` | Reads new messages from banks' senders over IMAP with TLS (ADR 5), with the authentication result the mailbox's provider recorded. *(not built)* |
